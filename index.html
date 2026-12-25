@@ -97,11 +97,11 @@ const SUPABASE_URL='https://qlwaqgavoracrxgmysod.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_BmOoEoAgcX6vc3Rcr1Cbcw_6s3-1Ss5';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
 let currentUser=null,transactions=[],budgets=[],goals=[],accounts=[],authMode='login',selectedMonth=new Date().toISOString().slice(0,7),selectedCalendarDate=today();
 const incomeCats=['Salary','Business','Other'];
 const expenseCats=['Food','Transport','Bills','Shopping','Vehicle','Health','Education','Entertainment','Home','Other'];
 const money=n=>'Rs. '+Number(n||0).toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDigits:2});
-const today=()=>new Date().toISOString().slice(0,10);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const monthStart=m=>m+'-01';
 function toast(msg,isError=false){$('toast').textContent=msg;$('toast').style.borderColor=isError?'#754052':'#32604f';$('toast').style.color=isError?'#ff9aaa':'#a6f0d1';$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3000)}
